@@ -1,0 +1,7 @@
+name = "shawarma-orders"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://dbrmn44.github.io"
+# BOT_TOKEN і CHAT_ID задаються як секрети: wrangler secret put BOT_TOKEN
