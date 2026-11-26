@@ -1,2 +1,4 @@
 old-dark-version.html
 .claude/
+.wrangler/
+node_modules/
