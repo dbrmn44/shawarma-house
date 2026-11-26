@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shawarma House — шаурма, бургери, гриль</title>
+<meta name="description" content="Shawarma House — шаурма, бургери, хот-доги, гриль, bubble waffle та напої. Замовлення онлайн, самовивіз і доставка.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f4f5;--card:#fff;--text:#18181b;--muted:#71717a;--line:#e7e7ea;--soft:#f1f1f3;
+  --dark:#18181b;--brand:#FFB800;--green:#16a34a;--red:#e11d48;
+  --r:20px;--shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.04);
+  --font:"Manrope","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:130px;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.45;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+
+.demo{background:var(--dark);color:#fff;font-size:12px;text-align:center;padding:6px 12px;opacity:.92}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:64px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;line-height:1.1}
+.logo-mark{width:42px;height:42px;border-radius:12px;background:var(--dark);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:-.02em}
+.logo small{display:block;font-weight:600;font-size:11px;color:var(--muted)}
+.icons{display:flex;gap:8px}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;position:relative;transition:background .15s}
+.ib:hover{background:var(--soft)}
+.ib svg{width:20px;height:20px;stroke:var(--text);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--brand);color:#000;font-size:11px;font-weight:800;display:none;place-items:center;border:2px solid #fff}
+.badge.on{display:grid}
+
+/* hero slider */
+.hero{padding:16px 0 8px}
+.slides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r)}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;border-radius:var(--r);color:#fff;padding:24px;min-height:220px;display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative;overflow:hidden}
+.slide.s1{background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.05) 100%),url(img/shawarma.webp) center 40%/cover}
+.slide.s2{background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.05) 100%),url(img/waffle.webp) center/cover}
+.slide.s3{background:linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.05) 100%),url(img/grill.webp) center/cover}
+.slide .kick{font-size:12px;font-weight:700;color:var(--brand);text-transform:uppercase;letter-spacing:.08em}
+.slide h2{font-size:30px;line-height:1.05;font-weight:800;margin:6px 0 8px;letter-spacing:-.02em}
+.slide p{font-size:13px;opacity:.75;max-width:220px}
+.slide .go{display:inline-flex;margin-top:14px;background:#fff;color:#000;font-weight:700;font-size:13px;padding:9px 16px;border-radius:12px;white-space:nowrap}
+.slide .art{font-size:64px;line-height:1;display:grid;grid-template-columns:auto auto;gap:4px;filter:drop-shadow(0 10px 20px rgba(0,0,0,.5));flex:none}
+.slide .art span:first-child{grid-column:span 2;font-size:84px;text-align:center}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.dots i{width:16px;height:4px;border-radius:2px;background:#d4d4d8;transition:.2s}
+.dots i.on{width:28px;background:var(--dark)}
+
+/* info */
+.info{background:var(--card);border-radius:var(--r);padding:22px 18px;text-align:center;margin-top:14px;box-shadow:var(--shadow)}
+.info h1{font-size:22px;font-weight:800;letter-spacing:-.01em}
+.info p{color:var(--muted);font-size:14px;margin:6px auto 14px;max-width:420px}
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.pill{background:var(--soft);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600}
+.pill.open::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;vertical-align:1px}
+
+/* tabs */
+.tabs-wrap{position:sticky;top:64px;z-index:20;background:var(--bg);padding:12px 0 8px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;background:#e9e9ec;border-radius:999px;padding:4px;scroll-behavior:smooth}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;color:#52525b;white-space:nowrap;transition:.2s}
+.tab.on{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+/* menu */
+.cat{padding-top:18px}
+.cat h2{font-size:22px;font-weight:800;margin:6px 2px 12px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px}
+.cat h2 small{font-size:13px;color:var(--muted);font-weight:600}
+.cat-note{font-size:13px;color:var(--muted);margin:-6px 2px 12px}
+.grid{display:grid;gap:10px}
+.card{background:var(--card);border-radius:var(--r);display:grid;grid-template-columns:120px 1fr;overflow:hidden;box-shadow:var(--shadow);min-height:132px}
+.pic{position:relative;display:grid;place-items:center;font-size:52px;line-height:1;overflow:hidden}
+.pic img,.pm-pic img,.lp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic .cnt{z-index:1}
+.pic .cnt{position:absolute;top:8px;left:8px;background:var(--dark);color:#fff;font-size:12px;font-weight:800;border-radius:10px;padding:2px 8px;display:none}
+.pic .cnt.on{display:block}
+.body{padding:14px 14px 12px;display:flex;flex-direction:column;min-width:0}
+.body h3{font-size:16px;font-weight:700;line-height:1.25}
+.body h3 .w{font-weight:600;color:var(--muted);font-size:13px;margin-left:4px}
+.tag{display:inline-block;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:2px;background:#fef3c7;color:#92400e}
+.tag.hot{background:#ffe4e6;color:var(--red)}
+.desc{color:var(--muted);font-size:13px;margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.extra{font-size:12px;font-weight:700;margin-top:6px;color:#3f3f46}
+.foot{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-size:18px;font-weight:800;white-space:nowrap}
+.price small{font-size:13px;color:var(--muted);font-weight:600}
+.price .na{font-size:13px;color:var(--muted);font-weight:600}
+.add{background:var(--soft);border-radius:14px;padding:10px 18px;font-weight:700;font-size:14px;transition:background .15s,transform .1s}
+.add:hover{background:#e7e7ea}
+.add:active{transform:scale(.96)}
+
+/* contacts */
+.contacts{margin:34px 0 0;display:grid;gap:10px}
+.box{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}
+.box h2{font-size:20px;font-weight:800;margin-bottom:8px}
+.ci{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ci:last-of-type{border:0}
+.ci .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.ci .ic svg{width:18px;height:18px;stroke:var(--text);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ci small{display:block;color:var(--muted);font-size:12px}
+.ci b{font-weight:700;font-size:15px}
+.soc{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.soc a{background:var(--soft);padding:9px 14px;border-radius:12px;font-weight:700;font-size:13px}
+.mapbox{min-height:220px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:14px;background:
+  linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6)),
+  repeating-linear-gradient(0deg,transparent 0 34px,#e4e4e7 34px 36px),
+  repeating-linear-gradient(90deg,transparent 0 52px,#e4e4e7 52px 54px),#f4f4f5}
+.mapbox b{display:block;color:var(--text);font-size:15px;margin-top:8px}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:28px 0 110px}
+
+/* cart bar */
+.cbar{position:fixed;z-index:35;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:var(--dark);color:#fff;border-radius:18px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.25);transform:translateY(160%);transition:transform .3s cubic-bezier(.2,.9,.3,1.15)}
+.cbar.on{transform:none}
+.cbar .q{background:rgba(255,255,255,.15);border-radius:8px;padding:2px 8px;margin-left:8px;font-size:13px}
+
+/* sheets */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:60;left:0;right:0;bottom:0;max-height:92vh;background:#fff;border-radius:24px 24px 0 0;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .3s ease}
+.sheet.on{transform:none}
+.sh-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.sh-head h3{font-size:18px;font-weight:800}
+.x{width:36px;height:36px;border-radius:50%;background:var(--soft);font-size:16px;display:grid;place-items:center}
+.sh-body{overflow-y:auto;padding:4px 18px 18px;flex:1}
+.sh-foot{padding:12px 18px max(16px,env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.btn{flex:1;background:var(--dark);color:#fff;border-radius:16px;padding:15px 18px;font-weight:700;font-size:15px;text-align:center;transition:opacity .15s}
+.btn:active{opacity:.85}
+.btn.light{background:var(--soft);color:var(--text)}
+
+/* product modal */
+.pm-pic{height:230px;border-radius:18px;display:grid;place-items:center;font-size:76px;margin:14px 0 12px;position:relative;overflow:hidden}
+.pm-name{font-size:22px;font-weight:800}
+.pm-desc{color:var(--muted);font-size:14px;margin-top:4px}
+.grp{margin-top:18px}
+.grp h4{font-size:15px;font-weight:800;display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.grp h4 span{font-size:11px;font-weight:700;color:var(--muted);background:var(--soft);padding:3px 8px;border-radius:8px}
+.opt{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.opt:last-child{border:0}
+.opt .mk{width:22px;height:22px;border-radius:7px;border:2px solid #d4d4d8;flex:none;display:grid;place-items:center;transition:.15s}
+.opt.radio .mk{border-radius:50%}
+.opt.on .mk{background:var(--dark);border-color:var(--dark)}
+.opt.on .mk::after{content:"";width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.opt.radio.on .mk::after{width:8px;height:8px;border:0;border-radius:50%;background:#fff;transform:none}
+.opt .on-l{flex:1;font-size:15px;font-weight:500}
+.opt .on-p{font-size:14px;color:var(--muted);font-weight:600}
+.step{display:flex;align-items:center;background:var(--soft);border-radius:14px}
+.step button{width:40px;height:44px;font-size:20px;font-weight:700}
+.step b{min-width:24px;text-align:center;font-size:15px}
+.step.sm button{width:32px;height:34px;font-size:17px}
+.step.sm b{min-width:18px;font-size:14px}
+
+/* cart */
+.line{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.line .lp{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:28px;flex:none;position:relative;overflow:hidden}
+.line .ln{flex:1;min-width:0}
+.line .ln b{display:block;font-size:14px;font-weight:700}
+.line .ln small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+.line .ln .lpr{font-weight:800;font-size:14px;margin-top:4px;display:block}
+.sum{padding:14px 0 4px}
+.sum div{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);padding:3px 0}
+.sum div.t{color:var(--text);font-size:18px;font-weight:800;padding-top:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:14px;padding:4px;margin:14px 0 6px}
+.seg button{padding:11px;border-radius:11px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.fl{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+.inp{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font:inherit;font-size:15px;outline:none;background:#fff;transition:border-color .15s}
+.inp:focus{border-color:var(--dark)}
+.inp.err{border-color:var(--red);background:#fff5f6}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+.empty{text-align:center;padding:50px 0;color:var(--muted)}
+.empty div{font-size:54px;margin-bottom:10px}
+.ok{text-align:center;padding:26px 0 8px}
+.ok .c{width:68px;height:68px;border-radius:50%;background:#dcfce7;color:var(--green);display:grid;place-items:center;margin:0 auto 12px;font-size:32px;font-weight:800}
+.ok h4{font-size:20px;font-weight:800}
+.ok p{color:var(--muted);font-size:14px;margin-top:4px}
+.tg{margin-top:18px;background:#eef6ff;border-radius:16px;padding:14px}
+.tg small{display:block;font-size:12px;color:#2563eb;font-weight:700;margin-bottom:8px}
+.tg pre{white-space:pre-wrap;font-family:var(--font);font-size:13px;background:#fff;border-radius:12px;padding:12px;line-height:1.5}
+
+/* side menu */
+.side{position:fixed;z-index:60;top:0;right:0;bottom:0;width:min(320px,86vw);background:#fff;transform:translateX(105%);transition:transform .3s ease;display:flex;flex-direction:column}
+.side.on{transform:none}
+.side nav{padding:8px 10px;overflow-y:auto;flex:1}
+.side nav a{display:flex;align-items:center;gap:12px;padding:12px 10px;border-radius:12px;font-weight:600}
+.side nav a:hover{background:var(--soft)}
+.side nav a span{font-size:22px;width:28px;text-align:center}
+
+.toast{position:fixed;z-index:70;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--dark);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:860px){
+  .grid{grid-template-columns:1fr 1fr}
+  .slide{flex-basis:calc(50% - 6px);min-height:220px}
+  .contacts{grid-template-columns:1fr 1fr}
+  .sheet{left:50%;right:auto;bottom:50%;width:480px;max-height:86vh;border-radius:24px;transform:translate(-50%,60%);opacity:0;pointer-events:none;transition:transform .25s ease,opacity .2s}
+  .sheet.on{transform:translate(-50%,50%);opacity:1;pointer-events:auto}
+  #cartSheet{left:auto;right:0;top:0;bottom:0;width:440px;max-height:none;border-radius:24px 0 0 24px;transform:translateX(105%);opacity:1;pointer-events:auto}
+  #cartSheet.on{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Демо-версія сайту для Shawarma House</div>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Shawarma House — на початок">
+      <span class="logo-mark">SH</span>
+      <span>Shawarma House<small>шаурма · бургери · гриль</small></span>
+    </a>
+    <div class="icons">
+      <a class="ib" href="tel:+380000000000" aria-label="Подзвонити"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+      <button class="ib" id="cartBtn" aria-label="Кошик"><svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7z"/><path d="M9 7V6a3 3 0 0 1 6 0v1"/></svg><span class="badge" id="badge">0</span></button>
+      <button class="ib" id="menuBtn" aria-label="Меню"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="slides" id="slides">
+      <div class="slide s1">
+        <div><div class="kick">Комбо-меню</div><h2>Шаурма<br>+ фрі + кола</h2><p>Повний обід за одну ціну — 280 ₴</p><a class="go" href="#cat-combo">Обрати комбо</a></div>
+      </div>
+      <div class="slide s2">
+        <div><div class="kick">Солодке</div><h2>Bubble<br>Waffle</h2><p>З нутеллою, фруктами, вершками або морозивом</p><a class="go" href="#cat-waffle">До вафель</a></div>
+      </div>
+      <div class="slide s3">
+        <div><div class="kick">Гриль</div><h2>Шашлик<br>і люля-кебаб</h2><p>Свинина, курка, крильця та овочі гриль</p><a class="go" href="#cat-grill">Дивитись</a></div>
+      </div>
+    </div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+
+    <div class="info">
+      <h1>Свіжо. Смачно. Швидко.</h1>
+      <p>Шаурма, бургери, гриль, bubble waffle та напої — замовлення за хвилину.</p>
+      <div class="pills">
+        <span class="pill open">Відкрито до 22:00*</span>
+        <span class="pill">Самовивіз</span>
+        <span class="pill">Доставка</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="tabs-wrap"><div class="tabs" id="tabs"></div></div>
+  <div id="menu"></div>
+
+  <section class="contacts" id="contacts">
+    <div class="box">
+      <h2>Контакти</h2>
+      <div class="ci"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><small>Адреса</small><b>Адреса закладу*</b></div></div>
+      <div class="ci"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><small>Графік роботи</small><b>Щодня 10:00 – 22:00*</b></div></div>
+      <div class="ci"><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><small>Телефон</small><b><a href="tel:+380000000000">+380 XX XXX XX XX*</a></b></div></div>
+      <div class="soc">
+        <a href="https://www.instagram.com/shawarma_house_kr/" target="_blank" rel="noopener">Instagram</a>
+        <a href="#contacts">TikTok</a>
+        <a href="#contacts">Telegram</a>
+      </div>
+      <p class="note">* дані замінимо на ваші</p>
+    </div>
+    <div class="box mapbox"><div>📍<b>Тут буде карта Google</b>з кнопкою «Прокласти маршрут»</div></div>
+  </section>
+</main>
+
+<footer>© 2026 Shawarma House<br><small>Частина фото тимчасові (Unsplash)</small></footer>
+
+<button class="cbar" id="cbar"><span>Кошик<span class="q" id="cbarQ">0</span></span><span id="cbarSum">0 ₴ →</span></button>
+
+<div class="ov" id="ov"></div>
+
+<div class="sheet" id="prodSheet" role="dialog" aria-modal="true" aria-label="Товар">
+  <div class="sh-head"><h3 id="pmTitle">Товар</h3><button class="x" data-close aria-label="Закрити">✕</button></div>
+  <div class="sh-body" id="pmBody"></div>
+  <div class="sh-foot" id="pmFoot"></div>
+</div>
+
+<div class="sheet" id="cartSheet" role="dialog" aria-modal="true" aria-label="Кошик">
+  <div class="sh-head"><h3 id="cTitle">Кошик</h3><button class="x" data-close aria-label="Закрити">✕</button></div>
+  <div class="sh-body" id="cBody"></div>
+  <div class="sh-foot" id="cFoot"></div>
+</div>
+
+<aside class="side" id="side" aria-label="Навігація">
+  <div class="sh-head"><h3>Меню</h3><button class="x" data-close aria-label="Закрити">✕</button></div>
+  <nav id="sideNav"></nav>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== МЕНЮ (з Instagram-сторіс закладу) ===== */
+const ADD_FOOD = {t:'Добавки', o:[['Картопля фрі',35],['Картопля по-селянськи',35],['Сир',30],['Грибочки',30],['М’ясо',50],['Гострий соус',30],['Сосиска',40],['Бекон',30],['Кукурудза',25]]};
+const SAUCES   = {t:'Соуси', o:[['Кетчуп',20],['Майонез',20],['Бургерний',20],['Сирний',20],['Часниковий',20],['Кисло-солодкий',20],['Барбекю',20]]};
+const ADD_HOT  = {t:'Добавки', o:[['Лимон',5],['Сироп',5],['Мед',7],['Фруктові кульки',30]]};
+const WAFFLE_FILL = {t:'Начинки', o:[['Нутелла',35],['Кокосова паста',25],['Вафельні трубочки',15],['Горіх',20],['Мандарин',20],['Ківі',20],['Банан',20],['Орео',20],['Баунті',25],['Снікерс',25],['Рафаелло',50],['Шоколадне печиво',20],['Топінг',10],['Маршмеллоу',15],['Желейки',20],['Рисові кульки',10],['Морозиво',40],['Вершки',35]]};
+const WAFFLE_BASE = [['На вершках'],['З морозивом']];
+
+const MENU = [
+ {id:'shawarma', name:'Шаурма', e:'🌯', bg:'#FDF0DC', g:[ADD_FOOD,SAUCES], items:[
+  {n:'Класична', d:'лаваш, м’ясо, овочі, соус', p:160, tag:'Хіт'},
+  {n:'Фірмова', d:'лаваш, мікс м’яса, соус, картопля фрі, овочі, цибуля', p:195},
+  {n:'Без капусти', d:'лаваш, м’ясо, соус, овочі, сир, картопля фрі', p:195},
+  {n:'Овочева', d:'лаваш, соус, овочі, гриби, картопля фрі', p:165},
+  {n:'Пекельна', d:'лаваш, м’ясо, овочі, гострий соус, маринований перець чилі', p:185, hot:1},
+  {n:'Сирна', d:'лаваш, м’ясо, овочі, соус, 3 види сиру', p:210},
+  {n:'Подвійне м’ясо', d:'', p:200},
+  {n:'XXL', d:'×2 лаваш, м’ясо, овочі, соус, сир, гриби', p:365},
+  {n:'Зі свининою', d:'', p:180},
+  {n:'Міні шаурма', d:'міні-версія класичної', p:100},
+  {n:'З креветкою', d:'лаваш, креветка, огірок, соус + капуста й кукурудза або сир', vt:'Варіант', v:[['з капустою та кукурудзою',200],['з сиром',220]]},
+ ]},
+ {id:'burger', name:'Бургери', e:'🍔', bg:'#FDEBD9', g:[ADD_FOOD,SAUCES], items:[
+  {n:'Гамбургер', d:'булочка, котлета, овочі, цибуля, соус', p:150},
+  {n:'Чізбургер', d:'булочка, котлета, сир, овочі, цибуля, соус', p:160},
+  {n:'Шеф-бургер', d:'булочка, нагетси, бекон, сир, овочі, цибуля, соус', p:175},
+  {n:'Американський', d:'булочка, котлета, сир, яйце, бекон, овочі, цибуля, соус', p:195},
+  {n:'Big Papa', d:'булочка, ×2 котлета, ×2 сир, овочі, цибуля, соус', p:220, tag:'Хіт'},
+  {n:'Пекельний', d:'булочка, котлета, сир, маринований перець чилі, гострий соус', p:155, hot:1},
+  {n:'Міні бургер', d:'булочка, котлета, сир, овочі, соус', p:79},
+  {n:'Супер сир', d:'булочка, котлета, сирна котлета, сир, овочі, цибуля, соус', p:230},
+  {n:'Чікен бургер', d:'булочка, котлета, сир, овочі, цибуля, соус', p:155},
+ ]},
+ {id:'hotdog', name:'Хот-доги', e:'🌭', bg:'#FCE7DF', g:[ADD_FOOD,SAUCES], items:[
+  {n:'Французький', d:'булочка, сосиска, соус', p:80},
+  {n:'Справжній', d:'булочка, сосиска, овочі, соус', p:90},
+  {n:'В лаваші', d:'лаваш, сосиска, овочі, соус', p:90},
+  {n:'Американський', d:'булочка, сосиска, огірок, цибуля, соус, сир, кукурудза', p:125},
+ ]},
+ {id:'combo', name:'Комбо', e:'🍱', bg:'#E8F1FD', items:[
+  {n:'Шаурма + фрі + кола', d:'шаурма, картопля фрі, кола', p:280, e:'🌯', tag:'Вигідно'},
+  {n:'Гамбургер + нагетси + кола', d:'гамбургер, нагетси, кола', p:290, e:'🍔'},
+  {n:'Шеф-бургер + фрі + кола', d:'шеф-бургер, картопля фрі, кола', p:295, e:'🍔'},
+  {n:'Хот-дог + сирні кульки + кола', d:'хот-дог, сирні кульки, кола', p:220, e:'🌭'},
+ ]},
+ {id:'snacks', name:'Закуски', e:'🍟', bg:'#FEF6D8', g:[SAUCES], items:[
+  {n:'Картопля фрі', w:'150 г', d:'', p:85},
+  {n:'Картопля по-селянськи', w:'150 г', d:'', p:85, e:'🥔'},
+  {n:'Картопля по-мисливськи', w:'150 г', d:'картопля, сосиски, соус', p:140, e:'🥔'},
+  {n:'Картопляні кульки', w:'150 г', d:'', p:85, e:'🥔'},
+  {n:'Діпи', w:'150 г', d:'', p:85, e:'🥔'},
+  {n:'Сирні кульки', w:'6 шт', d:'', p:105, e:'🧀'},
+  {n:'Нагетси', w:'7 шт', d:'', p:105, e:'🍗'},
+  {n:'Цибулеві кільця', w:'10 шт', d:'', p:100, e:'🧅'},
+ ]},
+ {id:'grill', name:'Гриль', e:'🍢', bg:'#F7E6DE', g:[SAUCES], items:[
+  {n:'Шашлик зі свинини', w:'100 г', d:'', p:100},
+  {n:'Шашлик курячий', w:'100 г', d:'', p:90},
+  {n:'Люля-кебаб', d:'', p:120},
+  {n:'Люля-кебаб з овочами', d:'', p:150},
+  {n:'Крильця', d:'', p:30, e:'🍗'},
+  {n:'Картопля з салом', w:'300 г', d:'', p:100, e:'🥔'},
+  {n:'Овочі гриль', d:'', p:null, e:'🫑'},
+ ]},
+ {id:'sauces', name:'Соуси', e:'🥫', bg:'#FDE8E8', note:'Можна замовити окремо або додати до страви', items:
+   SAUCES.o.map(([n,p])=>({n, d:'', p}))
+ },
+ {id:'waffle', name:'Bubble Waffle', e:'🧇', bg:'#FBE7F1', items:[
+  {n:'Фруктовий мікс', d:'вафля, нутелла, мікс фруктів, топінг, желейки, маршмеллоу', vt:'Основа', v:[['На вершках',150],['З морозивом',160]]},
+  {n:'Бананова насолода', d:'вафля, нутелла, банан, топінг, рисові кульки, желейки', vt:'Основа', v:[['На вершках',140],['З морозивом',150]]},
+  {n:'Шоколадний бум', d:'вафля, нутелла, шоколадне печиво, банан, топінг, рисові кульки', vt:'Основа', v:[['На вершках',145],['З морозивом',155]]},
+  {n:'Снікерс-ок', d:'вафля, нутелла, снікерс, горіх, топінг', vt:'Основа', v:[['На вершках',160],['З морозивом',170]]},
+  {n:'Орео', d:'вафля, нутелла, Орео, топінг, вафельні трубочки', vt:'Основа', v:[['На вершках',150],['З морозивом',160]]},
+  {n:'Баунті', d:'вафля, кокосова паста, баунті, кокосова стружка, топінг', vt:'Основа', v:[['На вершках',165],['З морозивом',175]]},
+  {n:'Рафаелло', d:'вафля, кокосова паста, рафаелло, кокосова стружка, вафельні трубочки, топінг', vt:'Основа', v:[['На вершках',180],['З морозивом',190]]},
+  {n:'Збери сам', d:'обери вафлю та будь-які начинки на свій смак', vt:'Вафля', v:[['Вафля звичайна',45],['Вафля шоколадна',45]], g:[WAFFLE_FILL], tag:'Свій смак'},
+ ]},
+ {id:'coffee', name:'Кава', e:'☕', bg:'#EFE7DF', g:[ADD_HOT], items:[
+  {n:'Еспресо', d:'', p:30},
+  {n:'Американо', d:'', p:30},
+  {n:'Американо з молоком', d:'', p:40},
+  {n:'Капучино', d:'', p:45},
+  {n:'Лате', d:'', p:50},
+  {n:'Айріш', d:'', p:45},
+ ]},
+ {id:'tea', name:'Чай', e:'🍵', bg:'#E5F3E3', g:[ADD_HOT], items:[
+  {n:'Чорний', d:'', p:35},
+  {n:'Зелений', d:'', p:35},
+  {n:'Фруктовий', d:'', p:35},
+  {n:'Манго-маракуйя', d:'', p:50},
+  {n:'Малиновий', d:'', p:45},
+  {n:'Глінтвейн', d:'', p:60, e:'🍷'},
+ ]},
+ {id:'cold', name:'Холодні напої', e:'🍹', bg:'#E0F2F5', items:[
+  {n:'Лимонад', d:'', p:60, e:'🍋'},
+  {n:'Мохіто', d:'', p:65},
+  {n:'Санрайз', d:'', p:60},
+  {n:'Бамбл', d:'', p:75},
+  {n:'Еспресо-тонік', d:'', p:60},
+  {n:'Мілкшейк', d:'', p:80, e:'🥤'},
+  {n:'Айс лате', d:'', p:75, e:'🧊'},
+ ]},
+ {id:'bubble', name:'Bubble Tea', e:'🧋', bg:'#EEE8F8', items:[
+  {n:'Bubble Tea Milk', d:'', p:85},
+  {n:'На основі чаю', d:'', p:75},
+  {n:'На основі кави', d:'', p:90},
+ ]},
+];
+
+/* ===== ФОТО ===== */
+const U = id => `https://images.unsplash.com/photo-${id}?w=520&h=520&fit=crop&q=70&auto=format`;
+const CAT_IMG = {shawarma:'img/shawarma.webp', burger:'img/burger.webp', hotdog:U('1638368593249-7cadb261e8b3'), snacks:U('1518013431117-eb1465fa5752'), grill:'img/grill.webp', sauces:U('1563599175592-c58dc214deff'), waffle:'img/waffle.webp', coffee:U('1512568400610-62da28bc8a13'), tea:U('1595434091143-b375ced5fe5c'), cold:U('1623084921164-4a8c5c37a912'), bubble:U('1558857563-b371033873b8')};
+const PH = {
+  burger:{'Гамбургер':U('1586190848861-99aa4a171e90'),'Чізбургер':U('1757834787931-ddd70f3379a5'),'Big Papa':U('1572802419224-296b0aeee0d9'),'Пекельний':U('1568901346375-23c9450c58cd'),'Міні бургер':U('1586190848861-99aa4a171e90'),'Супер сир':U('1572802419224-296b0aeee0d9'),'Чікен бургер':U('1757834787931-ddd70f3379a5')},
+  hotdog:{'Французький':U('1612392062631-94dd858cba88')},
+  combo:{'Шаурма + фрі + кола':'img/shawarma.webp','Гамбургер + нагетси + кола':U('1594212699903-ec8a3eca50f5'),'Шеф-бургер + фрі + кола':U('1561758033-d89a9ad46330'),'Хот-дог + сирні кульки + кола':U('1638368593249-7cadb261e8b3')},
+  snacks:{'Картопля по-селянськи':U('1623238913973-21e45cced554'),'Картопля по-мисливськи':U('1633959639799-6d3f66e05710'),'Картопляні кульки':U('1714256635057-2a831a5c7e8d'),'Діпи':U('1630384060421-cb20d0e0649d'),'Сирні кульки':U('1742811893131-6a694b66aded'),'Нагетси':U('1768204039907-77a974159ef0'),'Цибулеві кільця':U('1639024471283-03518883512d')},
+  grill:{'Шашлик курячий':U('1747253255646-3bffa4565a7a'),'Люля-кебаб':U('1722571994091-8547420bbc4c'),'Люля-кебаб з овочами':U('1555939594-58d7cb561ad1'),'Крильця':U('1567620832903-9fc6debc209f'),'Картопля з салом':U('1623238913973-21e45cced554'),'Овочі гриль':U('1625944227313-4f7f68e6b3fa')},
+  sauces:{'Майонез':U('1611516081814-55d97d5a7488'),'Сирний':U('1611516081814-55d97d5a7488'),'Барбекю':U('1611516081814-55d97d5a7488')},
+  coffee:{'Еспресо':U('1572286258217-40142c1c6a70'),'Американо':U('1551030173-122aabc4489c'),'Американо з молоком':U('1541167760496-1628856ab772'),'Капучино':U('1512568400610-62da28bc8a13'),'Лате':U('1509042239860-f550ce710b93'),'Айріш':U('1786052596125-f1949dbedf5c')},
+  tea:{'Чорний':U('1595434091143-b375ced5fe5c'),'Зелений':U('1544787219-7f47ccb76574'),'Фруктовий':U('1597481499666-130f8eb2c9cd'),'Манго-маракуйя':U('1597318169215-fb85b3f8ee1c'),'Малиновий':U('1597481499666-130f8eb2c9cd'),'Глінтвейн':U('1734084959344-d0228c84da82')},
+  cold:{'Лимонад':U('1623084921164-4a8c5c37a912'),'Мохіто':U('1653542772393-71ffa417b1c4'),'Санрайз':U('1523677011781-c91d1bbe2f9e'),'Бамбл':U('1461023058943-07fcbe16d735'),'Еспресо-тонік':U('1549057219-0c0be1287566'),'Мілкшейк':U('1572490122747-3968b75cc699'),'Айс лате':U('1517701550927-30cf4ba1dba5')},
+  bubble:{'На основі чаю':U('1745883949374-baeba0ed57c3')},
+};
+
+/* ===== ДАНІ ===== */
+const ITEMS = {};
+MENU.forEach(c=>c.items.forEach((it,i)=>{ it.id=c.id+'-'+i; it.c=c; if(!it.g) it.g=c.g||[]; it.img=(PH[c.id]||{})[it.n]||CAT_IMG[c.id]; ITEMS[it.id]=it; }));
+const minP = it => it.v ? Math.min(...it.v.map(x=>x[1])) : it.p;
+const hasOpts = it => !!(it.v || it.g.length);
+const $ = s => document.querySelector(s);
+const picHTML = (it, lazy) => it.img ? `<img src="${it.img}" alt="${esc(it.n)}"${lazy?' loading="lazy"':''}>` : (it.e||it.c.e);
+const esc = s => String(s).replace(/[&<>"]/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+
+let cart = []; try{ cart = JSON.parse(localStorage.getItem('sh2_cart')||'[]').filter(l=>ITEMS[l.id]); }catch(e){}
+let mode = 'pickup', pay = 'cash';
+
+/* ===== НАЛАШТУВАННЯ ЗАМОВЛЕНЬ =====
+   ORDER_URL — адреса Cloudflare Worker, який пересилає замовлення в Telegram (див. README.md).
+   Поки порожньо — сайт працює в демо-режимі й лише показує, як виглядатиме повідомлення. */
+const ORDER_URL = '';
+const SHOP_PHONE = '+380000000000';
+
+function lineInfo(l){
+  const it = ITEMS[l.id];
+  let price = it.v ? it.v[l.v][1] : it.p;
+  const opts = l.o.map(([g,o])=>{ const x = it.g[g].o[o]; price += x[1]; return x[0]; });
+  const sub = [it.v ? it.v[l.v][0] : '', opts.length ? '+ '+opts.join(', ') : ''].filter(Boolean).join(' · ');
+  return {it, price, sub};
+}
+const totals = () => cart.reduce((a,l)=>{ a.q+=l.q; a.s+=lineInfo(l).price*l.q; return a; }, {q:0,s:0});
+
+/* ===== РЕНДЕР МЕНЮ ===== */
+function render(){
+  $('#tabs').innerHTML = MENU.map((c,i)=>`<a class="tab${i?'':' on'}" href="#cat-${c.id}" data-cat="${c.id}">${c.name}</a>`).join('');
+  $('#sideNav').innerHTML = MENU.map(c=>`<a href="#cat-${c.id}" data-close><span>${c.e}</span>${c.name}</a>`).join('') + `<a href="#contacts" data-close><span>📍</span>Контакти</a>`;
+  $('#menu').innerHTML = MENU.map(c=>`
+   <section class="cat" id="cat-${c.id}">
+     <h2>${c.name} <small>${c.items.length}</small></h2>
+     ${c.note?`<p class="cat-note">${c.note}</p>`:''}
+     <div class="grid">${c.items.map(it=>`
+       <article class="card">
+         <div class="pic" style="background:${c.bg}">${picHTML(it,1)}<span class="cnt" id="cnt-${it.id}"></span></div>
+         <div class="body">
+           <h3>${esc(it.n)}${it.w?`<span class="w">${it.w}</span>`:''}${it.tag?`<span class="tag">${it.tag}</span>`:''}${it.hot?'<span class="tag hot">🌶 Гостро</span>':''}</h3>
+           ${it.d?`<p class="desc">${esc(it.d)}</p>`:''}
+           ${it.g.length && !it.v ? `<div class="extra">+ Можна з ${it.g.every(g=>g===SAUCES)?"соусом":"добавками"}</div>` : ''}
+           <div class="foot">
+             <div class="price">${it.p===null && !it.v ? '<span class="na">Ціну уточнюйте</span>' : `${it.v?'<small>від</small> ':''}${minP(it)} ₴`}</div>
+             ${it.p===null && !it.v ? '' : `<button class="add" data-add="${it.id}">Додати</button>`}
+           </div>
+         </div>
+       </article>`).join('')}
+     </div>
+   </section>`).join('');
+}
+
+/* ===== КОШИК ===== */
+function save(){ localStorage.setItem('sh2_cart', JSON.stringify(cart)); }
+function addLine(id, v, o, q){
+  const k = id+'|'+v+'|'+o.map(x=>x.join('.')).sort().join(',');
+  const ex = cart.find(l=>l.k===k);
+  if(ex) ex.q += q; else cart.push({k,id,v,o,q});
+  save(); sync();
+  toast(`✓ ${ITEMS[id].n} — у кошику`);
+}
+function sync(){
+  const {q,s} = totals();
+  $('#badge').textContent = q; $('#badge').classList.toggle('on', q>0);
+  $('#cbarQ').textContent = q; $('#cbarSum').textContent = `${s} ₴ →`;
+  $('#cbar').classList.toggle('on', q>0 && !document.body.classList.contains('lock'));
+  const per = {}; cart.forEach(l=>per[l.id]=(per[l.id]||0)+l.q);
+  document.querySelectorAll('.cnt').forEach(el=>{ const n = per[el.id.slice(4)]||0; el.textContent = '×'+n; el.classList.toggle('on', n>0); });
+}
+let tt; function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('on'),1600); }
+
+/* ===== ВІКНА ===== */
+function open(id){ closeAll(true); $(id).classList.add('on'); $('#ov').classList.add('on'); document.body.classList.add('lock'); sync(); }
+function closeAll(keep){ document.querySelectorAll('.sheet.on,.side.on').forEach(e=>e.classList.remove('on')); if(!keep){ $('#ov').classList.remove('on'); document.body.classList.remove('lock'); sync(); } }
+
+/* товар з опціями */
+let pm = null;
+function openProduct(id){
+  const it = ITEMS[id];
+  pm = {it, v: it.v?0:-1, sel:new Set(), q:1};
+  $('#pmTitle').textContent = it.c.name;
+  drawProduct(); open('#prodSheet');
+  $('#pmBody').scrollTop = 0;
+}
+function pmPrice(){ const it=pm.it; let p = it.v ? it.v[pm.v][1] : it.p; pm.sel.forEach(k=>{ const [g,o]=k.split('.').map(Number); p += it.g[g].o[o][1]; }); return p; }
+function drawProduct(){
+  const it = pm.it;
+  $('#pmBody').innerHTML = `
+    <div class="pm-pic" style="background:${it.c.bg}">${picHTML(it)}</div>
+    <div class="pm-name">${esc(it.n)}</div>
+    ${it.d?`<div class="pm-desc">${esc(it.d)}</div>`:''}
+    ${it.v?`<div class="grp"><h4>${it.vt||'Варіант'} <span>обовʼязково</span></h4>${it.v.map((x,i)=>`
+      <div class="opt radio${pm.v===i?' on':''}" data-v="${i}"><span class="mk"></span><span class="on-l">${x[0]}</span><span class="on-p">${x[1]} ₴</span></div>`).join('')}</div>`:''}
+    ${it.g.map((g,gi)=>`<div class="grp"><h4>${g.t} <span>за бажанням</span></h4>${g.o.map((x,oi)=>`
+      <div class="opt${pm.sel.has(gi+'.'+oi)?' on':''}" data-o="${gi}.${oi}"><span class="mk"></span><span class="on-l">${x[0]}</span><span class="on-p">+${x[1]} ₴</span></div>`).join('')}</div>`).join('')}`;
+  drawProductFoot();
+}
+function drawProductFoot(){
+  $('#pmFoot').innerHTML = `<div class="step"><button data-pq="-1" aria-label="Менше">−</button><b>${pm.q}</b><button data-pq="1" aria-label="Більше">+</button></div>
+    <button class="btn" id="pmAdd">Додати · ${pmPrice()*pm.q} ₴</button>`;
+}
+
+/* кошик */
+function drawCart(){
+  $('#cTitle').textContent = 'Кошик';
+  const {q,s} = totals();
+  if(!q){
+    $('#cBody').innerHTML = '<div class="empty"><div>🛒</div>Кошик поки порожній<br>Додайте щось смачне з меню</div>';
+    $('#cFoot').innerHTML = '<button class="btn light" data-close>До меню</button>'; return;
+  }
+  const val = id => document.getElementById(id)?.value || '';
+  const f = {n:val('fN'), p:val('fP'), a:val('fA'), c:val('fC'), r:val('fR')};
+  $('#cBody').innerHTML = cart.map((l,i)=>{ const {it,price,sub}=lineInfo(l); return `
+    <div class="line">
+      <div class="lp" style="background:${it.c.bg}">${picHTML(it)}</div>
+      <div class="ln"><b>${esc(it.n)}</b>${sub?`<small>${esc(sub)}</small>`:''}<span class="lpr">${price*l.q} ₴</span></div>
+      <div class="step sm"><button data-lq="${i}|-1" aria-label="Менше">−</button><b>${l.q}</b><button data-lq="${i}|1" aria-label="Більше">+</button></div>
+    </div>`; }).join('') + `
+    <div class="sum">
+      <div><span>Товари (${q})</span><span>${s} ₴</span></div>
+      <div><span>${mode==='delivery'?'Доставка':'Самовивіз'}</span><span>${mode==='delivery'?'за тарифом':'0 ₴'}</span></div>
+      <div class="t"><span>Разом</span><span>${s} ₴</span></div>
+    </div>
+    <div class="seg"><button data-mode="pickup" class="${mode==='pickup'?'on':''}">Самовивіз</button><button data-mode="delivery" class="${mode==='delivery'?'on':''}">Доставка</button></div>
+    <label class="fl" for="fN">Імʼя</label><input class="inp" id="fN" autocomplete="name" placeholder="Як до вас звертатись" value="${esc(f.n)}">
+    <label class="fl" for="fP">Телефон</label><input class="inp" id="fP" type="tel" autocomplete="tel" placeholder="+380" value="${esc(f.p)}">
+    ${mode==='delivery'?`<label class="fl" for="fA">Адреса</label><input class="inp" id="fA" autocomplete="street-address" placeholder="Вулиця, будинок, підʼїзд, квартира" value="${esc(f.a)}">`:''}
+    <label class="fl" for="fC">Коментар</label><input class="inp" id="fC" placeholder="Наприклад: без цибулі" value="${esc(f.c)}">
+    <span class="fl">Оплата при отриманні</span>
+    <div class="seg" style="margin-top:0"><button data-pay="cash" class="${pay==='cash'?'on':''}">💵 Готівка</button><button data-pay="card" class="${pay==='card'?'on':''}">💳 Термінал</button></div>
+    ${pay==='cash'?`<label class="fl" for="fR">З якої суми підготувати решту?</label><input class="inp" id="fR" inputmode="numeric" placeholder="Наприклад, 500 — необовʼязково" value="${esc(f.r)}">`:`<p class="hint">Оплата карткою через термінал при отриманні.</p>`}`;
+  $('#cFoot').innerHTML = `<button class="btn" id="orderBtn">Оформити замовлення · ${s} ₴</button>`;
+}
+let sending = false;
+async function placeOrder(){
+  if(sending) return;
+  const g = id => document.getElementById(id);
+  const need = ['fN','fP'].concat(mode==='delivery'?['fA']:[]);
+  let ok = true;
+  need.forEach(id=>{ const v = g(id).value.trim(); const bad = id==='fP' ? v.replace(/\D/g,'').length < 10 : v.length < 2; g(id).classList.toggle('err',bad); if(bad && ok){ g(id).focus(); ok=false; } });
+  if(!ok) return;
+  const {s} = totals(); const num = Math.floor(1000+Math.random()*9000);
+  const change = pay==='cash' && g('fR') && g('fR').value.trim() ? ` (решта з ${g('fR').value.trim()} ₴)` : '';
+  const txt = `🔔 Нове замовлення №${num}\n\n` + cart.map(l=>{ const {it,price,sub}=lineInfo(l); return `• ${it.n}${sub?' ('+sub+')':''} ×${l.q} — ${price*l.q} ₴`; }).join('\n')
+    + `\n\n💰 Разом: ${s} ₴\n${pay==='cash'?'💵 Оплата: готівка'+change:'💳 Оплата: термінал'}\n${mode==='delivery'?'🚗 Доставка: '+g('fA').value.trim():'🏃 Самовивіз'}\n👤 ${g('fN').value.trim()}\n📞 ${g('fP').value.trim()}` + (g('fC').value.trim()?`\n💬 ${g('fC').value.trim()}`:'');
+
+  if(ORDER_URL){
+    sending = true;
+    const btn = g('orderBtn'); btn.textContent = 'Надсилаємо…'; btn.style.opacity = .6;
+    try{
+      const r = await fetch(ORDER_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:txt, phone:g('fP').value, total:s})});
+      if(!r.ok) throw new Error(r.status);
+    }catch(err){
+      sending = false; btn.textContent = `Спробувати ще раз · ${s} ₴`; btn.style.opacity = 1;
+      toast('Не вдалося надіслати. Спробуйте ще раз або зателефонуйте нам');
+      return;
+    }
+    sending = false;
+  }
+  cart = []; save();
+  $('#cTitle').textContent = 'Готово';
+  $('#cBody').innerHTML = `<div class="ok"><div class="c">✓</div><h4>Замовлення №${num} прийнято</h4><p>Співробітник зателефонує вам найближчим часом для підтвердження.</p></div>`
+    + (ORDER_URL ? `<p class="hint" style="text-align:center">Не дочекались дзвінка? <a href="tel:${SHOP_PHONE}"><b>Зателефонуйте нам</b></a></p>`
+                 : `<div class="tg"><small>Демо: так замовлення приходить співробітникам у Telegram:</small><pre>${esc(txt)}</pre></div>`);
+  $('#cFoot').innerHTML = '<button class="btn light" data-close>Повернутись до меню</button>';
+  sync();
+}
+
+/* ===== ПОДІЇ ===== */
+document.addEventListener('click', e=>{
+  const t = e.target;
+  const add = t.closest('[data-add]');
+  if(add){ const it = ITEMS[add.dataset.add]; hasOpts(it) ? openProduct(it.id) : addLine(it.id,-1,[],1); return; }
+  if(t.closest('[data-close]') || t.id==='ov'){ closeAll(); return; }
+  const v = t.closest('[data-v]'); if(v){ pm.v = +v.dataset.v; drawProduct(); return; }
+  const o = t.closest('[data-o]'); if(o){ const k=o.dataset.o; pm.sel.has(k)?pm.sel.delete(k):pm.sel.add(k); o.classList.toggle('on'); drawProductFoot(); return; }
+  const pq = t.closest('[data-pq]'); if(pq){ pm.q = Math.max(1, pm.q + +pq.dataset.pq); drawProductFoot(); return; }
+  if(t.closest('#pmAdd')){ addLine(pm.it.id, pm.v, [...pm.sel].map(k=>k.split('.').map(Number)), pm.q); closeAll(); return; }
+  const lq = t.closest('[data-lq]'); if(lq){ const [i,d]=lq.dataset.lq.split('|').map(Number); cart[i].q+=d; if(cart[i].q<=0) cart.splice(i,1); save(); sync(); drawCart(); return; }
+  const md = t.closest('[data-mode]'); if(md){ mode = md.dataset.mode; drawCart(); return; }
+  const py = t.closest('[data-pay]'); if(py){ pay = py.dataset.pay; drawCart(); return; }
+  if(t.closest('#orderBtn')){ placeOrder(); return; }
+});
+$('#cartBtn').onclick = $('#cbar').onclick = ()=>{ drawCart(); open('#cartSheet'); };
+$('#menuBtn').onclick = ()=> open('#side');
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeAll(); });
+
+/* активна вкладка при прокрутці */
+render(); sync();
+const tabs = $('#tabs');
+const io = new IntersectionObserver(es=>es.forEach(en=>{
+  if(!en.isIntersecting) return;
+  const id = en.target.id.slice(4);
+  tabs.querySelectorAll('.tab').forEach(a=>{ const on = a.dataset.cat===id; a.classList.toggle('on',on); if(on) tabs.scrollTo({left:a.offsetLeft - tabs.clientWidth/2 + a.clientWidth/2}); });
+}), {rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.cat').forEach(s=>io.observe(s));
+
+/* слайдер */
+const sl = $('#slides'), dots = [...document.querySelectorAll('#dots i')];
+sl.addEventListener('scroll', ()=>{ const i = Math.round(sl.scrollLeft / sl.clientWidth); dots.forEach((d,j)=>d.classList.toggle('on', j===i)); }, {passive:true});
+setInterval(()=>{ if(document.hidden || window.innerWidth>=860) return; const n = (Math.round(sl.scrollLeft/sl.clientWidth)+1) % dots.length; sl.scrollTo({left:n*sl.clientWidth, behavior:'smooth'}); }, 5000);
+</script>
+</body>
+</html>
