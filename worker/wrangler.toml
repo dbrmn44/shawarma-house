@@ -4,4 +4,9 @@ compatibility_date = "2026-11-01"
 
 [vars]
 ALLOWED_ORIGIN = "https://dbrmn44.github.io"
-# BOT_TOKEN і CHAT_ID задаються як секрети: wrangler secret put BOT_TOKEN
+# Секрети (не в коді!): wrangler secret put BOT_TOKEN / CHAT_ID / WEBHOOK_SECRET
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shawarma-orders"
+database_id = "30fa6433-2471-4496-9901-207d71e830a4"

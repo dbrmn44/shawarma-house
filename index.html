@@ -565,7 +565,7 @@ async function placeOrder(){
   let ok = true;
   need.forEach(id=>{ const v = g(id).value.trim(); const bad = id==='fP' ? v.replace(/\D/g,'').length < 10 : v.length < 2; g(id).classList.toggle('err',bad); if(bad && ok){ g(id).focus(); ok=false; } });
   if(!ok) return;
-  const {s} = totals(); const num = Math.floor(1000+Math.random()*9000);
+  const {s} = totals(); let num = Math.floor(1000+Math.random()*9000);
   const change = pay==='cash' && g('fR') && g('fR').value.trim() ? ` (решта з ${g('fR').value.trim()} ₴)` : '';
   const txt = `🔔 Нове замовлення №${num}\n\n` + cart.map(l=>{ const {it,price,sub}=lineInfo(l); return `• ${it.n}${sub?' ('+sub+')':''} ×${l.q} — ${price*l.q} ₴`; }).join('\n')
     + `\n\n💰 Разом: ${s} ₴\n${pay==='cash'?'💵 Оплата: готівка'+change:'💳 Оплата: термінал'}\n${mode==='delivery'?'🚗 Доставка: '+g('fA').value.trim():'🏃 Самовивіз'}\n👤 ${g('fN').value.trim()}\n📞 ${g('fP').value.trim()}` + (g('fC').value.trim()?`\n💬 ${g('fC').value.trim()}`:'');
@@ -574,8 +574,17 @@ async function placeOrder(){
     sending = true;
     const btn = g('orderBtn'); btn.textContent = 'Надсилаємо…'; btn.style.opacity = .6;
     try{
-      const r = await fetch(ORDER_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:txt, phone:g('fP').value, total:s})});
+      const order = {
+        name: g('fN').value.trim(), phone: g('fP').value.trim(), mode, pay,
+        address: mode==='delivery' ? g('fA').value.trim() : '',
+        change: pay==='cash' && g('fR') ? g('fR').value.trim() : '',
+        comment: g('fC').value.trim(),
+        items: cart.map(l=>{ const {it,price,sub}=lineInfo(l); return {n:it.n, sub, q:l.q, sum:price*l.q}; }),
+      };
+      const r = await fetch(ORDER_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(order)});
       if(!r.ok) throw new Error(r.status);
+      const res = await r.json().catch(()=>({}));
+      if(res.id) num = res.id;
     }catch(err){
       sending = false; btn.textContent = `Спробувати ще раз · ${s} ₴`; btn.style.opacity = 1;
       toast('Не вдалося надіслати. Спробуйте ще раз або зателефонуйте нам');
