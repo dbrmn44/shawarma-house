@@ -36,6 +36,9 @@ export default {
       body: JSON.stringify({ chat_id: env.CHAT_ID, text }),
     });
 
-    return reply({ ok: tg.ok }, tg.ok ? 200 : 502);
+    if (tg.ok) return reply({ ok: true });
+    // Текст помилки Telegram (без токена) — щоб було видно, що саме не так.
+    const err = await tg.json().catch(() => ({}));
+    return reply({ ok: false, error: 'telegram', code: tg.status, description: err.description || '' }, 502);
   },
 };
